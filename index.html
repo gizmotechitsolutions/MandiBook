@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandi Book</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .field label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        .field input {
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .field input[readonly] {
+            background: #f0f0f0;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #ecf9f1;
+            border-left: 5px solid #27ae60;
+            font-size: 16px;
+        }
+
+        .negative {
+            color: red;
+            font-weight: bold;
+        }
+
+        .positive {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📘 Mandi Book</h1>
+
+    <div class="card">
+        <div class="grid">
+
+            <div class="field">
+                <label>Khandi (₹)</label>
+                <input type="number" id="khandi" value="155000">
+            </div>
+
+            <div class="field">
+                <label>Dharan</label>
+                <input type="number" id="dharan" value="9">
+            </div>
+
+            <div class="field">
+                <label>Bechan Bhav (₹)</label>
+                <input type="number" id="bechanBhav" value="840">
+            </div>
+
+            <div class="field">
+                <label>Ek Wahan (₹)</label>
+                <input type="text" id="ekWahan" readonly>
+            </div>
+
+            <div class="field">
+                <label>Bazar Bhav (₹)</label>
+                <input type="text" id="bazarBhav" readonly>
+            </div>
+
+            <div class="field">
+                <label>Bechan Galla (₹)</label>
+                <input type="text" id="bechanGalla" readonly>
+            </div>
+
+        </div>
+
+        <div class="result">
+            Farak: <span id="farakValue"></span>
+        </div>
+    </div>
+</div>
+
+<script>
+    const khandiInput = document.getElementById("khandi");
+    const dharanInput = document.getElementById("dharan");
+    const bechanBhavInput = document.getElementById("bechanBhav");
+
+    const ekWahanInput = document.getElementById("ekWahan");
+    const bazarBhavInput = document.getElementById("bazarBhav");
+    const bechanGallaInput = document.getElementById("bechanGalla");
+    const farakValue = document.getElementById("farakValue");
+
+    function calculate() {
+        const khandi = parseFloat(khandiInput.value) || 0;
+        const dharan = parseFloat(dharanInput.value) || 0;
+        const bechanBhav = parseFloat(bechanBhavInput.value) || 0;
+
+        const ekWahan = khandi / 20;
+        const bazarBhav = dharan ? khandi / (dharan * 20) : 0;
+        const bechanGalla = bechanBhav * dharan;
+        const farak = bechanGalla - ekWahan;
+
+        ekWahanInput.value = ekWahan.toFixed(2);
+        bazarBhavInput.value = bazarBhav.toFixed(2);
+        bechanGallaInput.value = bechanGalla.toFixed(2);
+
+        farakValue.textContent = `₹${farak.toFixed(2)}`;
+        farakValue.className = farak >= 0 ? "positive" : "negative";
+    }
+
+    khandiInput.addEventListener("input", calculate);
+    dharanInput.addEventListener("input", calculate);
+    bechanBhavInput.addEventListener("input", calculate);
+
+    calculate();
+</script>
+
+</body>
+</html>
