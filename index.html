@@ -5,126 +5,305 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mandi Book</title>
     <style>
+        :root {
+            --primary-color: #4a90e2;
+            --bg-color: #f4f6f8;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --border-color: #dfe6e9;
+            --input-bg: #ffffff;
+            --input-readonly: #f1f2f6;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f8;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
             margin: 0;
             padding: 0;
+            -webkit-font-smoothing: antialiased;
         }
 
         .container {
-            max-width: 900px;
+            max-width: 600px;
             margin: auto;
             padding: 20px;
+            min-height: 100vh;
+            box-sizing: border-box;
         }
 
-        h1 {
-            text-align: center;
-            color: #2c3e50;
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             margin-bottom: 25px;
         }
 
-        .card {
-            background: #fff;
-            border-radius: 8px;
-            padding: 20px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        h1 {
+            color: var(--text-color);
+            margin: 0;
+            font-size: 1.8rem;
+            font-weight: 700;
         }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 15px;
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .section-header {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
         .field {
             display: flex;
             flex-direction: column;
+            margin-bottom: 20px;
         }
 
         .field label {
-            font-weight: bold;
-            margin-bottom: 5px;
-            color: #555;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #636e72;
+            font-size: 0.9rem;
         }
 
         .field input {
-            padding: 10px;
-            font-size: 16px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
+            padding: 14px;
+            font-size: 16px; /* Prevents iOS zoom */
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--input-bg);
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .field input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
         }
 
         .field input[readonly] {
-            background: #f0f0f0;
+            background: var(--input-readonly);
+            color: #636e72;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .result-grid .field {
+            margin-bottom: 0;
+        }
+
+        @media (min-width: 480px) {
+            .result-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
         }
 
         .result {
-            margin-top: 20px;
-            padding: 15px;
-            background: #ecf9f1;
-            border-left: 5px solid #27ae60;
-            font-size: 16px;
+            padding: 20px;
+            background: var(--text-color);
+            color: white;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(44, 62, 80, 0.2);
         }
 
         .negative {
-            color: red;
-            font-weight: bold;
+            color: #ff7675;
         }
 
         .positive {
-            color: green;
+            color: #55efc4;
+        }
+
+        .language-selector {
+            margin-left: auto;
+        }
+
+        .language-selector select {
+            padding: 8px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            background: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .share-btn, .clear-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            margin-top: 20px;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
             font-weight: bold;
+            transition: transform 0.1s;
+        }
+
+        .share-btn:active, .clear-btn:active {
+            transform: scale(0.98);
+        }
+
+        .share-btn {
+            background: #25D366;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .clear-btn {
+            background: #e74c3c;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>📘 Mandi Book</h1>
+    <div class="header-container">
+        <h1 data-i18n="title">📘 Mandi Book</h1>
+        <div class="language-selector">
+            <select id="languageSelect">
+                <option value="en">English</option>
+                <option value="hi">Hindi</option>
+                <option value="mr">Marathi</option>
+                <option value="ur">Urdu</option>
+            </select>
+        </div>
+    </div>
 
     <div class="card">
-        <div class="grid">
+        <div class="section-header" data-i18n="inputDetails">Input Details</div>
+        
+        <div class="field">
+            <label data-i18n="khandi">Khandi (₹)</label>
+            <input type="number" id="khandi" value="155000">
+        </div>
 
-            <div class="field">
-                <label>Khandi (₹)</label>
-                <input type="number" id="khandi" value="155000">
-            </div>
+        <div class="field">
+            <label data-i18n="dharan">Dharan (Kg)</label>
+            <input type="number" id="dharan" value="9">
+        </div>
 
-            <div class="field">
-                <label>Dharan</label>
-                <input type="number" id="dharan" value="9">
-            </div>
+        <div class="field">
+            <label data-i18n="bechanBhav">Bechan Bhav (₹)</label>
+            <input type="number" id="bechanBhav" value="840">
+        </div>
 
-            <div class="field">
-                <label>Bechan Bhav (₹)</label>
-                <input type="number" id="bechanBhav" value="840">
-            </div>
+        <button id="clearBtn" class="clear-btn" data-i18n="clear">Clear</button>
+    </div>
 
+    <div class="card">
+        <div class="section-header" data-i18n="calculationResults">Calculation Results</div>
+        
+        <div class="result-grid">
             <div class="field">
-                <label>Ek Wahan (₹)</label>
+                <label data-i18n="ekWahan">Ek Wahan (₹)</label>
                 <input type="text" id="ekWahan" readonly>
             </div>
 
             <div class="field">
-                <label>Bazar Bhav (₹)</label>
+                <label data-i18n="bazarBhav">Bazar Bhav (₹)</label>
                 <input type="text" id="bazarBhav" readonly>
             </div>
 
-            <div class="field">
-                <label>Bechan Galla (₹)</label>
+            <div class="field full-width">
+                <label data-i18n="bechanGalla">Bechan Galla (₹)</label>
                 <input type="text" id="bechanGalla" readonly>
             </div>
-
         </div>
 
         <div class="result">
-            Farak: <span id="farakValue"></span>
+            <span data-i18n="farak">Farak</span>: <span id="farakValue"></span>
         </div>
+        <button id="shareBtn" class="share-btn" data-i18n="shareWhatsapp">Share on WhatsApp</button>
     </div>
 </div>
 
 <script>
+    const translations = {
+        en: {
+            title: "📘 Mandi Book",
+            khandi: "Khandi (₹)",
+            dharan: "Dharan (Kg)",
+            bechanBhav: "Bechan Bhav (₹)",
+            ekWahan: "Ek Wahan (₹)",
+            bazarBhav: "Bazar Bhav (₹)",
+            bechanGalla: "Bechan Galla (₹)",
+            farak: "Farak",
+            shareWhatsapp: "Share on WhatsApp",
+            clear: "Clear",
+            inputDetails: "Input Details",
+            calculationResults: "Calculation Results"
+        },
+        hi: {
+            title: "📘 मंडी बुक",
+            khandi: "खंडी (₹)",
+            dharan: "धारण (Kg)",
+            bechanBhav: "बेचान भाव (₹)",
+            ekWahan: "एक वाहन (₹)",
+            bazarBhav: "बाजार भाव (₹)",
+            bechanGalla: "बेचान गल्ला (₹)",
+            farak: "फर्क",
+            shareWhatsapp: "व्हाट्सएप पर शेयर करें",
+            clear: "साफ करें",
+            inputDetails: "विवरण दर्ज करें",
+            calculationResults: "गणना परिणाम"
+        },
+        mr: {
+            title: "📘 मंडी बुक",
+            khandi: "खंडी (₹)",
+            dharan: "धारण (Kg)",
+            bechanBhav: "विक्री भाव (₹)",
+            ekWahan: "एक वाहन (₹)",
+            bazarBhav: "बाजार भाव (₹)",
+            bechanGalla: "विक्री गल्ला (₹)",
+            farak: "फरक",
+            shareWhatsapp: "व्हॉट्सअ‍ॅपवर शेअर करा",
+            clear: "साफ करा",
+            inputDetails: "तपशील प्रविष्ट करा",
+            calculationResults: "गणना निकाल"
+        },
+        ur: {
+            title: "📘 منڈی بک",
+            khandi: "کھنڈی (₹)",
+            dharan: "دھارن (Kg)",
+            bechanBhav: "بیچن بھاؤ (₹)",
+            ekWahan: "ایک واہن (₹)",
+            bazarBhav: "بازار بھاؤ (₹)",
+            bechanGalla: "بیچن گلہ (₹)",
+            farak: "فرق",
+            shareWhatsapp: "واٹس ایپ پر شیئر کریں",
+            clear: "صاف کریں",
+            inputDetails: "تفصیلات درج کریں",
+            calculationResults: "حساب کے نتائج"
+        }
+    };
+
     const khandiInput = document.getElementById("khandi");
     const dharanInput = document.getElementById("dharan");
     const bechanBhavInput = document.getElementById("bechanBhav");
@@ -133,6 +312,9 @@
     const bazarBhavInput = document.getElementById("bazarBhav");
     const bechanGallaInput = document.getElementById("bechanGalla");
     const farakValue = document.getElementById("farakValue");
+    const languageSelect = document.getElementById("languageSelect");
+    const shareBtn = document.getElementById("shareBtn");
+    const clearBtn = document.getElementById("clearBtn");
 
     function calculate() {
         const khandi = parseFloat(khandiInput.value) || 0;
@@ -152,9 +334,48 @@
         farakValue.className = farak >= 0 ? "positive" : "negative";
     }
 
+    function updateLanguage() {
+        const lang = languageSelect.value;
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+            const key = el.getAttribute("data-i18n");
+            if (translations[lang] && translations[lang][key]) {
+                el.textContent = translations[lang][key];
+            }
+        });
+    }
+
+    function shareOnWhatsApp() {
+        const lang = languageSelect.value;
+        const t = translations[lang];
+
+        const text = `*${t.title}*\n\n` +
+            `${t.khandi}: ${khandiInput.value}\n` +
+            `${t.dharan}: ${dharanInput.value}\n` +
+            `${t.bechanBhav}: ${bechanBhavInput.value}\n` +
+            `-------------------\n` +
+            `${t.ekWahan}: ${ekWahanInput.value}\n` +
+            `${t.bazarBhav}: ${bazarBhavInput.value}\n` +
+            `${t.bechanGalla}: ${bechanGallaInput.value}\n` +
+            `-------------------\n` +
+            `*${t.farak}: ${farakValue.textContent}*`;
+
+        const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+        window.open(url, '_blank');
+    }
+
+    function clearInputs() {
+        khandiInput.value = "";
+        dharanInput.value = "";
+        bechanBhavInput.value = "";
+        calculate();
+    }
+
     khandiInput.addEventListener("input", calculate);
     dharanInput.addEventListener("input", calculate);
     bechanBhavInput.addEventListener("input", calculate);
+    languageSelect.addEventListener("change", updateLanguage);
+    shareBtn.addEventListener("click", shareOnWhatsApp);
+    clearBtn.addEventListener("click", clearInputs);
 
     calculate();
 </script>
