@@ -1,105 +1,48 @@
-Here is a clean and professional **README.md** file for your project **Mandi Book**.
-You can copy-paste this directly into a `README.md` file.
+# Mandi Book 📘
+
+A lightweight, multilingual, and responsive single-page web application designed to help agricultural traders and merchants quickly calculate mandi (market) metrics. 
+
+## 🚀 Features
+
+- **Real-Time Calculations:** Instantly calculates *Ek Wahan*, *Bazar Bhav*, *Bechan Galla*, and *Farak* as you type.
+- **Multilingual Support:** Seamlessly switch between English, Hindi, Marathi, and Urdu (including RTL support for Urdu).
+- **Smart Number Formatting:** Automatically formats inputs and results using the Indian Number System (e.g., 1,50,000) while typing.
+- **Animated Results:** Smooth counting animations when results update.
+- **WhatsApp Integration:** Share your calculated summaries directly to WhatsApp with a single click.
+- **Mobile-Optimized:** Clean, responsive UI that works perfectly on desktop and mobile devices.
+- **Zero Dependencies:** Built entirely with plain HTML, CSS, and Vanilla JavaScript. No frameworks or external libraries required.
+
+## 🧮 How It Works
+
+Enter the following **Input Details**:
+1. **Khandi (₹):** Total price.
+2. **Dharan (Kg):** Weight.
+3. **Bechan Bhav (₹):** Selling price.
+
+The app automatically computes the following **Calculation Results**:
+- **Ek Wahan (₹)** = Khandi / 20
+- **Bazar Bhav (₹)** = Khandi / (Dharan * 20)
+- **Bechan Galla (₹)** = Bechan Bhav * Dharan
+- **Farak** = Bechan Galla - Ek Wahan
+
+*Note: Positive Farak amounts are highlighted in green, while negative amounts are highlighted in red.*
+
+## 🛠️ Technologies Used
+
+- **HTML5** (Structure & Semantics)
+- **CSS3** (Styling, CSS Grid, Flexbox, Media Queries)
+- **JavaScript (ES6+)** (DOM Manipulation, Logic, Animations, Internationalization)
+
+## 💻 Setup & Installation
+
+Since this project uses no build tools or external dependencies, setup is incredibly simple:
+
+1. Clone or download this repository.
+2. Open the `index.html` file directly in any modern web browser (Chrome, Firefox, Safari, Edge).
+3. Start calculating!
+
+## 📱 WhatsApp Sharing Format
+
+When sharing via WhatsApp, the app generates a neat text summary containing the selected language's terminology, the input values, and the calculated results (including the final Farak amount).
 
 ---
-
-# 📘 Mandi Book
-
-**Mandi Book** is a simple, responsive web-based calculation tool designed for mandi traders to quickly calculate **Ek Wahan, Bazar Bhav, Bechan Galla, and Farak** based on mandi inputs.
-
-The application updates calculations instantly when values change and works smoothly on both mobile and desktop screens.
-
----
-
-## 🚜 Purpose
-
-This project helps mandi users:
-
-* Enter **Khandi** amount
-* Automatically calculate all dependent values
-* Change **Bechan Bhav** to instantly see **Bechan Galla** and **Farak**
-* Avoid manual calculation errors
-
----
-
-## 🧮 Calculation Logic
-
-The following formulas are used:
-
-* **Ek Wahan** = `Khandi ÷ 20`
-* **Bazar Bhav** = `Khandi ÷ (Dharan × 20)`
-* **Bechan Galla** = `Bechan Bhav × Dharan`
-* **Farak** = `Bechan Galla − Ek Wahan`
-
----
-
-## 🖥️ Technologies Used
-
-* **HTML5** – Structure
-* **CSS3** – Responsive styling
-* **JavaScript (Vanilla)** – Live calculations
-
-No external libraries or frameworks are required.
-
----
-
-## 📱 Features
-
-* Fully responsive design (mobile & desktop)
-* Real-time calculation on input change
-* Simple and clean UI
-* Editable Bechan Bhav for instant comparison
-* Visual Farak indicator (profit/loss)
-
----
-
-## 📂 Project Structure
-
-```
-mandi-book/
-│
-├── index.html
-└── README.md
-```
-
----
-
-## ▶️ How to Use
-
-1. Download or clone the repository
-2. Open `index.html` in any modern web browser
-3. Enter:
-
-   * **Khandi**
-   * **Dharan**
-   * **Bechan Bhav**
-4. All other values will calculate automatically
-
----
-
-## 📸 Example Input
-
-| Field       | Value    |
-| ----------- | -------- |
-| Khandi      | ₹155,000 |
-| Dharan      | 9        |
-| Bechan Bhav | ₹840     |
-
----
-
-## 🔮 Future Improvements
-
-* Save multiple mandi entries
-* Add product categories
-* Export to PDF / Excel
-* Multi-language support (Hindi / Gujarati)
-* Convert into mobile app (PWA)
-
----
-
-## 👨‍💻 Author
-
-**Mandi Book**
-Designed for practical mandi usage
-Built with ❤️ using HTML, CSS & JavaScript
-
