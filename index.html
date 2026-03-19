@@ -472,7 +472,26 @@
         const lang = languageSelect.value;
         const t = translations[lang];
 
-        const text = `*${t.title}*\n\n` +
+        const now = new Date();
+        
+        const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        
+        const getOrdinal = (n) => {
+            const s = ["th", "st", "nd", "rd"];
+            const v = n % 100;
+            return n + (s[(v - 20) % 10] || s[v] || s[0]);
+        };
+        
+        let hours = now.getHours();
+        let minutes = now.getMinutes().toString().padStart(2, '0');
+        const ampm = hours >= 12 ? 'PM' : 'AM';
+        hours = hours % 12 || 12; // Convert 0 to 12 for midnight
+        
+        const formattedDateTime = `${weekdays[now.getDay()]} ${getOrdinal(now.getDate())} ${months[now.getMonth()]} ${now.getFullYear()} ${hours}:${minutes} ${ampm}`;
+
+        const text = `*${t.title}*\n` +
+            `${formattedDateTime}\n\n` +
             `${t.khandi}: ${khandiInput.value}\n` +
             `${t.dharan}: ${dharanInput.value}\n` +
             `${t.bechanBhav}: ${bechanBhavInput.value}\n` +
